@@ -3,7 +3,7 @@
 给 ColorOS / Android 系统加上「无限应用分身」。每个分身不是假壳子，而是系统里一个真正的**克隆资料（Clone Profile）**——独立的数据、独立的账号登录状态，桌面上单独一个图标，点开直接进，不用切用户。
 
 - 包名：`io.github.ajnb66.multiclone`
-- 版本：4.7.9（versionCode 279）
+- 版本：4.7.7（versionCode 277）
 - 框架要求：LSPosed（Xposed API 93+）
 - 系统要求：Android 8.0 及以上，主要针对 ColorOS / ColorOS 衍生系统
 
@@ -55,15 +55,6 @@
 ## 声明
 
 本模块为第三方作品，与 LSPosed 官方无关。请遵守当地法律法规及目标应用的用户协议，因使用本模块产生的后果由使用者自行承担。
-
-## v4.7.9 更新
-
-- 双入口全兼容：保留新版 libxposed 入口（targetApi 101，minApi 放宽到 100），同时补回经典 Xposed 入口（`assets/xposed_init` + 清单里的 xposed 声明，minversion 93）；支持新 API 的框架走新入口，只支持老 API 的框架（LSPosed 1.x 等）走老入口，不再提示「此模块需要更新的 Xposed 版本（101）」
-- 经典 API 兼容层类名与方法签名对齐标准 Xposed（hookMethod / findAndHookMethod 返回 Unhook），老框架上由框架自带的 XposedBridge 接管时不会报方法找不到
-
-## v4.7.8 更新
-
-- 模块的 Xposed API 声明从目标 102 调整为 101（没有用到 API 102 才有的接口），兼容更多 LSPosed 版本：支持 API 101 及以上的框架都能加载
 
 ## v4.7.7 更新
 

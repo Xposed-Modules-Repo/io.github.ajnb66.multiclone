@@ -1,6 +1,6 @@
 id=io.github.ajnb66.multiclone
 name=应用多开分身
-version=5.0.0
-versionCode=306
+version=5.0.1
+versionCode=307
 author=污黄瓜地
 description=无限应用分身：每个分身是系统里独立的克隆资料，桌面单独一个图标，可自定义名称；一份应用可开多份，多个应用可共用一个分身分区。支持按分身分别设置虚拟定位。

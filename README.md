@@ -3,7 +3,7 @@
 给 ColorOS / Android 系统加上「无限应用分身」。每个分身不是假壳子，而是系统里一个真正的**克隆资料（Clone Profile）**——独立的数据、独立的账号登录状态，桌面上单独一个图标，点开直接进，不用切用户。
 
 - 包名：`io.github.ajnb66.multiclone`
-- 版本：5.5.1（versionCode 373）
+- 版本：5.5.2（versionCode 374）
 - 框架要求：LSPosed 2.x（支持 libxposed API 101 及以上；旧版框架请用小志定制版）
 - 系统要求：Android 8.0 及以上，主要针对 ColorOS / ColorOS 衍生系统
 
@@ -55,6 +55,14 @@
 ## 声明
 
 本模块为第三方作品，与 LSPosed 官方无关。请遵守当地法律法规及目标应用的用户协议，因使用本模块产生的后果由使用者自行承担。
+
+## v5.5.2 更新
+
+- 修复联通公众风控钩子一直没生效：自动配置现在同时写目标分身的 `modules_state enabled=1`、该用户作用域和主用户作用域，并检查模块 APK 已装进该用户
+- 运行日志新增「联通作用域」（用户 enabled/作用域/模块在本用户）和「联通风控日志」（LSPosed 加载记录）
+- RiskHook 一进进程就写 `.mc_risk_hook` 标记，并钩 `Application.onCreate` 兜底；s5/q5 改用 hookAllMethods 不依赖混淆签名
+- 配好作用域后弹窗带「立即重启」按钮
+- 启动前对分身应用执行 `pm enable`，修复应用本体/桌面入口被禁用后图标消失；打开模块自动补钉缺失桌面图标
 
 ## v5.5.1 更新
 

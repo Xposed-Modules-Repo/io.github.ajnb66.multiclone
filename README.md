@@ -3,7 +3,7 @@
 给 ColorOS / Android 系统加上「无限应用分身」。每个分身不是假壳子，而是系统里一个真正的**克隆资料（Clone Profile）**——独立的数据、独立的账号登录状态，桌面上单独一个图标，点开直接进，不用切用户。
 
 - 包名：`io.github.ajnb66.multiclone`
-- 版本：5.5.0（versionCode 372）
+- 版本：5.5.1（versionCode 373）
 - 框架要求：LSPosed 2.x（支持 libxposed API 101 及以上；旧版框架请用小志定制版）
 - 系统要求：Android 8.0 及以上，主要针对 ColorOS / ColorOS 衍生系统
 
@@ -55,6 +55,13 @@
 ## 声明
 
 本模块为第三方作品，与 LSPosed 官方无关。请遵守当地法律法规及目标应用的用户协议，因使用本模块产生的后果由使用者自行承担。
+
+## v5.5.1 更新
+
+- 定位联通公众闪退第二层原因：梆梆风控 RiskStub（`com.coralline.sea.s5`）检测多开，要求 `getFilesDir` 是 `/data/user/0/<包>/files` 且能写 `/data/data/<包>/.doubleOpen`，分身用户必然命中
+- 给联通公众新增最小化进程内钩子 RiskHook：只把 `s5.b(Context)` 置为 false（不再多开），不装定位等其它 hook；自动配置 LSPosed 作用域，重启生效
+- 运行日志新增「联通风控钩子」，显示 `s5.b=OK` 表示钩子已挂上；钉钉仍保持完全不注入
+- 崩溃现场改为精确读取目标包的 tombstone/backtrace，并读取 `/data/tombstones` 最新记录，不再混入别的应用历史崩溃
 
 ## v5.5.0 更新
 
